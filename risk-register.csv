@@ -1,0 +1,11 @@
+ID,Risk / abuse case,Likelihood,Impact,Score,Priority,Mitigation
+R1,SQL injection exposes or changes records,3,5,15,High,Parameterized queries; safe ORM; input validation
+R2,Broken access control exposes another student's tasks,4,5,20,Critical,Server-side ownership checks on every read/write; deny by default
+R3,Account takeover through weak/reused passwords,4,4,16,High,Strong password policy; MFA; login rate limiting; secure hashing
+R4,Cross-site scripting steals session or changes page content,3,4,12,High,Output encoding; sanitization; Content Security Policy
+R5,CSRF triggers unwanted changes,3,3,9,Medium,CSRF tokens; SameSite cookies; origin checks
+R6,Session token theft or fixation,3,4,12,High,Secure HttpOnly SameSite cookies; rotate and expire sessions
+R7,Password-reset token guessed or reused,2,4,8,Medium,Random single-use short-lived tokens; store token hash; rate limit
+R8,Denial of service from automated requests,3,3,9,Medium,Rate limits; payload limits; monitoring
+R9,Secrets or personal data leak through logs/backups,2,5,10,Medium,Secret manager; log redaction; encrypted restricted backups
+R10,Admin account abused to alter users,2,5,10,Medium,MFA; least privilege; separate admin role; audit alerts
